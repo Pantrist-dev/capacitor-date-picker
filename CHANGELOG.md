@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [9.0.0](https://github.com/Pantrist-dev/capacitor-date-picker/compare/v8.0.0...v9.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **cap-9:** migrate to capacitor 9
+
+### Features
+
+* **cap-9:** migrate to capacitor 9 ([94cc397](https://github.com/Pantrist-dev/capacitor-date-picker/commit/94cc397a2670571f1fd14f21a3210d9253afb3ac))
+* **ios:** support Swift Package Manager ([0bc8cb6](https://github.com/Pantrist-dev/capacitor-date-picker/commit/0bc8cb66845ac543191e102a7a13cc82057312be))
+
+
+### Bug Fixes
+
+* **android:** answer the call on back button and keep the configuration for a locale ([5910f2c](https://github.com/Pantrist-dev/capacitor-date-picker/commit/5910f2c797c0e257ac5170a49f30b53970bcbc58))
+* **android:** build and show the picker dialogs on the main thread ([e599b5e](https://github.com/Pantrist-dev/capacitor-date-picker/commit/e599b5efbc71d2f35d0a88fe7382c957f1d91364))
+* **ios:** read the plugin config with the Capacitor 9 API ([df40993](https://github.com/Pantrist-dev/capacitor-date-picker/commit/df4099359cfb1c6ec52a4081b9fca465682a2b2d))
+
 ### [8.0.1](https://github.com/Pantrist-dev/capacitor-date-picker/compare/v8.0.0...v8.0.1) (2026-11-24)
 
 
