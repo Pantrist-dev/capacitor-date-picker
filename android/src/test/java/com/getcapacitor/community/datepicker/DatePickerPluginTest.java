@@ -12,7 +12,6 @@ import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.robolectric.Shadows.shadowOf;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -40,6 +39,7 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowDialog;
+import org.robolectric.shadows.ShadowLooper;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 35)
@@ -113,7 +113,7 @@ public class DatePickerPluginTest {
         CountDownLatch drained = new CountDownLatch(1);
         new Handler(pluginThread.getLooper()).post(drained::countDown);
         assertTrue(drained.await(5, TimeUnit.SECONDS));
-        shadowOf(Looper.getMainLooper()).idle();
+        ShadowLooper.idleMainLooper();
 
         Dialog dialog = ShadowDialog.getLatestDialog();
         assertNotNull("no dialog was shown", dialog);
@@ -160,7 +160,7 @@ public class DatePickerPluginTest {
         checkThread.invoke(viewRoot); // throws CalledFromWrongThreadException for the old code
 
         decor.dispatchConfigurationChanged(dialog.getContext().getResources().getConfiguration());
-        shadowOf(Looper.getMainLooper()).idle();
+        ShadowLooper.idleMainLooper();
         assertTrue(dialog.isShowing());
     }
 
@@ -169,7 +169,7 @@ public class DatePickerPluginTest {
         AlertDialog dialog = present(dateMode());
 
         dialog.getButton(Dialog.BUTTON_POSITIVE).performClick();
-        shadowOf(Looper.getMainLooper()).idle();
+        ShadowLooper.idleMainLooper();
 
         List<PluginResult> results = successes(1);
         assertEquals("2026-11-24", valueOf(results.get(0)));
@@ -180,7 +180,7 @@ public class DatePickerPluginTest {
         AlertDialog dialog = present(dateMode());
 
         dialog.getButton(Dialog.BUTTON_NEGATIVE).performClick();
-        shadowOf(Looper.getMainLooper()).idle();
+        ShadowLooper.idleMainLooper();
 
         assertFalse(dialog.isShowing());
         assertFalse(new org.json.JSONObject(successes(1).get(0).toString()).has("value"));
@@ -191,7 +191,7 @@ public class DatePickerPluginTest {
         AlertDialog dialog = present(dateMode());
 
         dialog.onBackPressed();
-        shadowOf(Looper.getMainLooper()).idle();
+        ShadowLooper.idleMainLooper();
 
         assertFalse(dialog.isShowing());
         assertFalse(new org.json.JSONObject(successes(1).get(0).toString()).has("value"));
@@ -204,7 +204,7 @@ public class DatePickerPluginTest {
         AlertDialog dialog = present(data);
 
         dialog.onBackPressed();
-        shadowOf(Looper.getMainLooper()).idle();
+        ShadowLooper.idleMainLooper();
 
         assertFalse(new org.json.JSONObject(successes(1).get(0).toString()).has("value"));
     }
