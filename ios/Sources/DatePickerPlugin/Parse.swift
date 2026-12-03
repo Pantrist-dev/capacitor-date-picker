@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import UIKit
 public class Parse {
     public static func dateFromString(date: String, format: String? = nil, timezone: String? = nil) -> Date {
         let formatter = DateFormatter()

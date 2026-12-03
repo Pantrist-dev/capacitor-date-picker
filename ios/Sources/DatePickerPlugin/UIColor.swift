@@ -7,6 +7,7 @@
 //
 
 import Foundation
+import UIKit
 
 public extension UIColor {
   convenience init(r: Int, g: Int, b: Int, a: Int = 0xFF) {

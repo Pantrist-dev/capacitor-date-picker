@@ -215,8 +215,7 @@ DatePicker.present({
 - `cd my-cap-app`
 - `npm install --save @pantrist/capacitor-date-picker`
 - `mkdir www && touch www/index.html`
-- `sudo gem install cocoapods` (only once)
-- `npx cap add ios`
+- `npx cap add ios` (the plugin supports both Swift Package Manager and CocoaPods)
 - `npx cap sync ios` (every time you run `npm install`)
 - `npx cap open ios`
 

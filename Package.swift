@@ -6,7 +6,7 @@ let package = Package(
     platforms: [.iOS(.v16)],
     products: [
         .library(
-            name: "DatePickerPlugin",
+            name: "PantristCapacitorDatePicker",
             targets: ["DatePickerPlugin"])
     ],
     dependencies: [
@@ -18,10 +18,6 @@ let package = Package(
             dependencies: [
                 .product(name: "Capacitor", package: "capacitor")
             ],
-            path: "ios/Sources/DatePickerPlugin"),
-        .testTarget(
-            name: "DatePickerPluginTests",
-            dependencies: ["DatePickerPlugin"],
-            path: "ios/Tests/DatePickerPluginTests")
+            path: "ios/Sources/DatePickerPlugin")
     ]
 )
